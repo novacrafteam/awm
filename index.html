@@ -29,14 +29,14 @@
   #readout { background: var(--accent); color: #fff; border-radius: 12px; padding: 8px 14px; font-size: 15px; line-height: 1.4;
              box-shadow: 0 2px 10px rgba(0,0,0,.3); text-align: center; display: none; width: 100%; }
   #readout b { font-size: 18px; }
-  #bar { display: flex; gap: 8px; background: var(--card); padding: 6px; border-radius: 14px; width: auto !important;
+  #bar { display: flex; gap: 6px; background: var(--card); padding: 5px; border-radius: 14px; width: auto !important;
          box-shadow: 0 2px 10px rgba(0,0,0,.3); }
-  #bar button { width: 76px; height: 54px; display: flex; align-items: center; justify-content: center; border: 2px solid var(--line); background: #fff;
+  #bar button { width: 62px; height: 50px; display: flex; align-items: center; justify-content: center; border: 2px solid var(--line); background: #fff;
                 border-radius: 10px; cursor: pointer; touch-action: manipulation; padding: 0; }
-  #bar button img { height: 34px; width: 34px; object-fit: contain; display: block; pointer-events: none; }
+  #bar button img { height: 30px; width: 30px; object-fit: contain; display: block; pointer-events: none; }
   #bar button:hover { background: #f1f1f1; }
   #bar button.on { background: #ffe8cc; border-color: #e8590c; }
-  #bar button svg { width: 32px; height: 32px; display: block; pointer-events: none; }
+  #bar button svg { width: 28px; height: 28px; display: block; pointer-events: none; }
   .measuring #map, .drawing #map { cursor: crosshair; }
   body.drawing .leaflet-container { touch-action: none !important; }
 
@@ -71,7 +71,7 @@
   #pen .misc button[data-w] i { display: block; width: 24px; background: #111; border-radius: 4px; }
   #pen .misc button[data-w].on { background: #ffe8cc; border-color: #e8590c; }
   #pen .misc #pUndo, #pen .misc #pClear { flex: 1; }
-  @media (max-width: 400px) { #bar button { width: 64px; } }
+  @media (max-width: 400px) { #bar button { width: 54px; } }
 
   #status { text-align: center; font-size: 11px; color: #222; background: rgba(255,255,255,.88); border-radius: 8px; padding: 3px 10px; width: auto !important; }
   #status button { all: unset; cursor: pointer; text-decoration: underline; margin-left: 6px; }
@@ -146,7 +146,7 @@
     #dock > #tools { position: absolute; left: calc(10px + env(safe-area-inset-left, 0px)); top: 86px; width: auto; max-width: none;
                      flex-direction: row; align-items: flex-start; gap: 10px; }
     #bar { flex-direction: column; order: 1; }
-    #bar button { width: 60px; height: 54px; }
+    #bar button { width: 54px; height: 50px; }
     #tools #pen { order: 2; width: 330px; }
     #readout { position: fixed; top: 66px; left: 50%; transform: translateX(-50%); width: auto; max-width: 70vw; white-space: nowrap; }
     #dock > #status { position: absolute; left: 50%; transform: translateX(-50%); bottom: 22px; }
@@ -163,8 +163,8 @@
     #q { font-size: 15px; }
     #dock > #tools { top: 62px; gap: 8px; }
     #bar { gap: 6px; padding: 5px; }
-    #bar button { width: 50px; height: 44px; }
-    #bar button img, #bar button svg { width: 27px; height: 27px; height: 27px; }
+    #bar button { width: 44px; height: 40px; }
+    #bar button img, #bar button svg { width: 24px; height: 24px; }
     #tools #pen { width: 290px; padding: 6px; }
     #pen .tools button { height: 40px; }
     #pen .colors button { width: 30px; height: 30px; }
@@ -285,6 +285,29 @@
     body.vs #dock > #tools { top: 94px; }
     #statsPanel { top: 70px; }
   }
+
+  /* ======== Ціль (приціл) ======== */
+  .tgt-icon { filter: drop-shadow(0 0 1.5px #fff) drop-shadow(0 0 1.5px #fff) drop-shadow(0 0 3px rgba(0,0,0,.35)); }
+  body.tgt-mode .leaflet-container, body.tgt-mode .leaflet-grab, body.tgt-mode .leaflet-interactive { cursor: crosshair !important; }
+  .tgt-pop { min-width: 190px; font: 14px/1.4 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  .tgt-pop b { display: block; font-size: 15px; }
+  .tgt-pop .c { color: #666; margin: 2px 0 8px; }
+  .tgt-pop button { display: block; width: 100%; height: 38px; margin-top: 6px; border: 0; border-radius: 9px; background: #111; color: #fff; font: inherit; font-weight: 600; cursor: pointer; touch-action: manipulation; }
+  .tgt-pop button.del { background: #f1f1f1; color: #b42318; }
+
+  /* ======== Зміни за день ======== */
+  #calBar { flex-direction: column; align-items: center; justify-content: flex-start; gap: 6px; }
+  #calBar #chgBtn { pointer-events: auto; display: flex; align-items: center; gap: 6px; height: 38px; padding: 0 14px 0 10px; border: 0; border-radius: 12px; background: #fff; color: var(--ink);
+                    font: 700 13px system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; box-shadow: 0 2px 10px rgba(0,0,0,.3); cursor: pointer; touch-action: manipulation; }
+  #chgBtn svg { width: 20px; height: 20px; flex: none; }
+  #calBar #chgBtn.on { background: #e03131; color: #fff; }
+  #calBar #chgBtn.busy { opacity: .6; }
+  .chg-new { fill: url(#awmHatchRed); stroke: #e03131; stroke-width: 1.4; stroke-dasharray: 6 4; }
+  .chg-gray { fill: url(#awmHatchGray); stroke: #8f8f8f; stroke-width: 1.4; stroke-dasharray: 6 4; }
+  .chg-lib { fill: url(#awmHatchGreen); stroke: #2f9e44; stroke-width: 1.4; stroke-dasharray: 6 4; }
+  @media (min-width: 640px) and (orientation: landscape), (min-width: 900px) {
+    #calBar { align-items: flex-end; }
+  }
 </style>
 </head>
 <body>
@@ -319,7 +342,9 @@
   <button id="calPrev" class="ar" type="button" aria-label="‹">‹</button>
   <button id="calBtn" class="mid" type="button" aria-haspopup="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><span><small id="calCap"></small><b id="calDate"></b></span></button>
   <button id="calNext" class="ar" type="button" aria-label="›">›</button>
-</div></div>
+</div>
+<button id="chgBtn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l6-6M10 14v5M10 14H5M20 4l-6 6M14 10V5M14 10h5"/></svg><span id="chgTxt"></span></button>
+</div>
 <input type="file" id="calFile" accept="application/json,.json" hidden>
 
 <div id="dock">
@@ -367,6 +392,7 @@
       <button id="bLine" title="Лінія" aria-label="Лінія"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGAAAABgCAYAAADimHc4AAAFRUlEQVR42u2dv0vzXBTHz725Ka0OdvTdOr6jCIKgw4OzOGj9Va22f4KjiIN/h84OUkQ6iVDe4uJSEIvDMzo+Y5eSNrm59x0eb4na1iSmza9zIEOKUfh8vvfkpkIOkVIClrsSQuQppZ3X11d5d3cHuq6DEMLz7yGEgG3bsLa2BgyxehfQarXg/Pz8x7/v4uICBfgpXddB0zSglIJt256vp5SClBIymQwK8FNSygF4Py1IXSelRAFBFqUUKKVDYY8ShQKCvUd4XhEoIKDkCyFgeXkZNjY2wLKswWe6rkOj0YBGozH4DAVMSMDq6iqcnp6SLylnTKKAKZRhGMA5L9i2Pa9p2h/OeYEx9tbtdrEFTWslMMbeCCE9TdP+vKf/bdiNGQVMaHvKOS8IIfIAALZtz3+3VUUBAVY2mwXG2Js6V6tgZmYGBQSY8uznRKvzh4cHME1Tcs6BEAJCCMhkMvD09DTyoQ0FeIRPCOnlcrmhAtrtNrTb7bHPCSjA/0NWXtf136ZpLtzc3Ax6Pj4JTwk+pbRjmuZCtVp9rtVqgxaDT8JThn99fQ2apn34FpRSCoQQT9tVQggQQlBAEPC9pl5d3+/3UcBP4Kvz7e1t2NraAs45jHvo+ixhcXHx740Ej4+Hbdt5KSX0+/2F/f19CQBS0zQJAINDnZdKJWma5r9+/xYCHwO/VCqNhX9wcCD7/f6ClBIsyypwzufdHpZlFWzbziN0n8l3wlfX4QqIGXwUEDJ8FBAy/NQLCBt+qgV4ha+2mkHCT62AqMBPpQAn/L29vbHwDw8PJwo/dQKiBj9VAqIIPzUCogo/FQKiDD/xAqIOP9ECFMRer7ccVfiJFRCH5CdWQFySn0gBTvi7u7uRh58oAXFLfqIExKnnJ05AHNtOYgR4gV8ulyMHP9YCnG0nrvBjK8Br8i3LKkQRfiwFJKHtxFZAkpIfOwFJhB8bAUmFHwsBTvg7OzuJgh95AV7gHx0dxQ5+pAX4hS+EyMZpY4HJRwHphR85AWmDHykBTvjb29upgB8ZAQqiYRi/0pL8yAjwm/y47XYiKWAYfMZYKpIfugBn23GbfCFENknwQxPgB37Skh+agGHwR7Wd4+PjxCY/FAFekp8G+FMV4Ad+UtvO1AUg/BAF+O35SdnnhyoAe36IArDthCjACb9YLLpOflrazkQFeIXPOZ9PW9uZmIBh8EfdcCuVSip7/sQEeIWf9uQHKsBL20H4AQvA5IcoAJMfogCEH8xBbNvOq4EDbooQ0lMvsu71er/K5fJ/tVoNGGPAOf/yUtNKpQJXV1f/UEo76np8LeynqQ9+DjfJr1armPzvVsDz87NstVqgadrfnuRCGGMMbm9voV6vj3ydb7VahcvLS0z+d3V2dvYhvV4OSum3yU/j1wteDpbL5UDTtC9JdrMSnG8NH5Z8KWVWrQCsEfMDhBAD8H4mg763l6FtB+H/YICD23Ec6v35pVIJkx+kALfjONTkiGKxCM7pcYjWpwDnXMSVlRWwLAsIISClBF3X4f7+Hl5eXr5MjjAMA+T7lCHEGoCAzc1NODk5+TIYpd/vy2EC3ueiIPygWlC32wXOeUG1FDWg0jAMpDatm7Dq5c4BlW5npGAFcBNWK+B9izovh4zxw5qQgNnZWWCMvTlXAQDA5zF+WAELUAmv1+vQ6XSkaZpAKR3sgh4fHz/8HNaEBDSbTWg2mzCuRWFF4EkYK+QnYawfCiCEDNLu5v8Bw1aKlNLTMEsshwDTNH+UdnWdZVlI04+A9fV1mJubA8aYrxVACAHOOSwtLakV0UGs7ut/q5KNRlCtym0AAAAASUVORK5CYII=" alt=""></button>
       <button id="bArea" title="Площа" aria-label="Площа"><img src="data:image/png;base64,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" alt=""></button>
       <button id="bPen" title="Малювати" aria-label="Малювати"><svg viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l4.2-1L18 9.2a2.2 2.2 0 000-3.1l-.1-.1a2.2 2.2 0 00-3.1 0L5 15.8 4 20z"/><path d="M13.5 6.5l4 4"/></svg></button>
+      <button id="bTgt" title="Ціль" aria-label="Ціль"><svg viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 2.5v6M12 15.5v6M2.5 12h6M15.5 12h6"/><circle cx="12" cy="12" r="1.5" fill="#e03131" stroke="none"/></svg></button>
     </div>
   </div>
   <div id="search">
@@ -382,6 +408,7 @@
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/polygon-clipping@0.15.7/dist/polygon-clipping.umd.min.js"></script>
 <script>
 /* ============ НАЛАШТУВАННЯ ============
    Встав сюди посилання на свою карту з Google Мої карти (або лише mid).
@@ -476,6 +503,7 @@ Object.assign(I18N.uk, {
   cal_hint: "Стан карти зберігається автоматично щоразу, коли вона оновлюється з Google. Дні із записом позначені крапкою.",
   vs_title: "Відвідуваність", vs_online: "Зараз онлайн", vs_day: "День", vs_people: "Люди", vs_opens: "Відкриття", vs_peak: "Пік", vs_none: "Даних ще немає", vs_err: "Не вдалося завантажити статистику", vs_note: "Люди — унікальні пристрої за день; відкриття — скільки разів відкривали карту; пік — найбільше людей одночасно.", vs_tip: "Скільки людей зараз на карті",
   vs_off: "Лічильник ще не підключено: впиши адресу Worker у рядок AWM_API у файлі.", vs_need: "Статистика доступна лише власнику карти. Введи пароль.", vs_pw: "Пароль", vs_login: "Увійти", vs_logout: "Вийти", vs_wrong: "Невірний пароль", vs_many: "Забагато спроб. Спробуй за 10 хвилин.", vs_locked: "Статистика закрита: на сервері не задано пароль.",
+  tgt: "Ціль", tgt_tip: "Поставити ціль", tgt_hint: "Торкнись карти — з'явиться ціль. Інша точка перенесе її, кнопка ще раз — вимкне", tgt_copy: "Копіювати посилання", tgt_copied: "Посилання скопійовано", tgt_link: "Скопіюй посилання", tgt_del: "Видалити", chg: "Зміни", chg_tip: "Зміни за день", chg_none: "Немає збереженого попереднього дня для порівняння", chg_fail: "Не вдалося порахувати зміни", chg_res: (d, a, b, c) => "Зміни проти " + d + ": +" + a + " км² окуповано, −" + b + " км² звільнено, +" + c + " км² сіра зона",
   cal_shared_fail: "Не вдалося завантажити спільний архів", cal_hint_shared: "Архів спільний для всіх: карта зберігається на сервері автоматично щодня, навіть коли ніхто не заходить.",
   cal_mem: "Сховище браузера недоступне: архів житиме лише поки відкрита сторінка.",
   cal_saved_ok: "Стан карти за сьогодні збережено", cal_save_fail: "Не вдалося зберегти", cal_no_live: "Немає свіжих даних Google для збереження",
@@ -488,6 +516,7 @@ Object.assign(I18N.en, {
   cal_hint: "The map state is saved automatically each time it updates from Google. Days with a record have a dot.",
   vs_title: "Visitors", vs_online: "Online now", vs_day: "Day", vs_people: "People", vs_opens: "Opens", vs_peak: "Peak", vs_none: "No data yet", vs_err: "Could not load statistics", vs_note: "People = unique devices per day; opens = times the map was opened; peak = most people at once.", vs_tip: "People on the map right now",
   vs_off: "The counter is not connected yet: put your Worker address into AWM_API in the file.", vs_need: "Statistics are for the map owner only. Enter the password.", vs_pw: "Password", vs_login: "Sign in", vs_logout: "Sign out", vs_wrong: "Wrong password", vs_many: "Too many attempts. Try again in 10 minutes.", vs_locked: "Statistics are locked: no password is set on the server.",
+  tgt: "Target", tgt_tip: "Place a target", tgt_hint: "Tap the map to place a target. Another point moves it, the button again turns it off", tgt_copy: "Copy link", tgt_copied: "Link copied", tgt_link: "Copy the link", tgt_del: "Delete", chg: "Changes", chg_tip: "Changes for the day", chg_none: "No saved previous day to compare with", chg_fail: "Could not compute the changes", chg_res: (d, a, b, c) => "Changes vs " + d + ": +" + a + " km² occupied, −" + b + " km² liberated, +" + c + " km² gray zone",
   cal_shared_fail: "Could not load the shared archive", cal_hint_shared: "The archive is shared by everyone: the map is saved on the server automatically every day, even when nobody visits.",
   cal_mem: "Browser storage is unavailable: the archive lasts only while this page is open.",
   cal_saved_ok: "Today's map state saved", cal_save_fail: "Could not save", cal_no_live: "No fresh Google data to save",
@@ -500,6 +529,7 @@ Object.assign(I18N.ru, {
   cal_hint: "Состояние карты сохраняется автоматически при каждом обновлении из Google. Дни с записью отмечены точкой.",
   vs_title: "Посещаемость", vs_online: "Сейчас онлайн", vs_day: "День", vs_people: "Люди", vs_opens: "Открытия", vs_peak: "Пик", vs_none: "Данных пока нет", vs_err: "Не удалось загрузить статистику", vs_note: "Люди — уникальные устройства за день; открытия — сколько раз открывали карту; пик — максимум людей одновременно.", vs_tip: "Сколько людей сейчас на карте",
   vs_off: "Счётчик ещё не подключён: впиши адрес Worker в строку AWM_API в файле.", vs_need: "Статистика доступна только владельцу карты. Введи пароль.", vs_pw: "Пароль", vs_login: "Войти", vs_logout: "Выйти", vs_wrong: "Неверный пароль", vs_many: "Слишком много попыток. Попробуй через 10 минут.", vs_locked: "Статистика закрыта: на сервере не задан пароль.",
+  tgt: "Цель", tgt_tip: "Поставить цель", tgt_hint: "Коснись карты — появится цель. Другая точка перенесёт её, кнопка ещё раз — выключит", tgt_copy: "Копировать ссылку", tgt_copied: "Ссылка скопирована", tgt_link: "Скопируй ссылку", tgt_del: "Удалить", chg: "Изменения", chg_tip: "Изменения за день", chg_none: "Нет сохранённого предыдущего дня для сравнения", chg_fail: "Не удалось посчитать изменения", chg_res: (d, a, b, c) => "Изменения к " + d + ": +" + a + " км² оккупировано, −" + b + " км² освобождено, +" + c + " км² серая зона",
   cal_shared_fail: "Не удалось загрузить общий архив", cal_hint_shared: "Архив общий для всех: карта сохраняется на сервере автоматически каждый день, даже когда никто не заходит.",
   cal_mem: "Хранилище браузера недоступно: архив живёт только пока открыта страница.",
   cal_saved_ok: "Состояние карты за сегодня сохранено", cal_save_fail: "Не удалось сохранить", cal_no_live: "Нет свежих данных Google для сохранения",
@@ -1030,6 +1060,8 @@ function render(groups) {
   folderLayers.forEach((fg, name) => { if (!seen.has(name)) { map.removeLayer(fg); folderLayers.delete(name); refreshLayPanel(); searchIdx.delete(name); } });
   raions21Layer.setZone(groups);                                                                 // кордони районів лише в межах окупованої зони цього стану карти
   firstRender = false;
+  curGroups = groups;
+  chgSchedule();
 }
 
 /* ---------- завантаження та автооновлення ---------- */
@@ -1134,6 +1166,7 @@ function drawMeasure() {
 }
 /* Перше натискання — вмикає малювання, повторне натискання на ту саму кнопку — вимикає і прибирає виміри */
 function setMode(m) {
+  if (tgtOn) setTgt(false);
   if (penOn) setPen(false);
   mode = (mode === m) ? null : m;
   pts = []; finished = false;
@@ -1207,6 +1240,7 @@ function dragState() {
   document.body.classList.toggle("drawing", drawing);
 }
 function setPen(on) {
+  if (on && tgtOn) setTgt(false);
   if (on && mode) setMode(mode);                      // вимикаємо вимірювання
   penOn = on; cancelCur();
   $("pen").classList.toggle("open", on); $("bPen").classList.toggle("on", on);
@@ -1654,6 +1688,7 @@ async function arcText(k) {
   return new TextDecoder().decode(buf);                                            // сервер уже віддав розпакований KML
 }
 async function openDay(k) {
+  chgSet(false);                                              // змінився день: режим змін вимикається
   try {
     const groups = parseKml(await arcText(k));
     learnIcons(groups); map.closePopup(); render(groups);
@@ -1661,6 +1696,7 @@ async function openDay(k) {
   } catch (e) { console.error(e); toastTxt(T("cal_open_fail")); }
 }
 function goLive() {
+  chgSet(false);                                              // змінився день: режим змін вимикається
   viewDate = null; map.closePopup(); calGoto(TODAY());
   if (liveText) {
     try { render(parseKml(liveText)); lastSig = liveText.length + ":" + liveText.slice(-200); } catch (e) { console.error(e); }
@@ -1689,7 +1725,7 @@ function updateArcUi() {
 }
 function calLang() {
   const set = (id, k) => { const el = document.getElementById(id); el.title = T(k); el.setAttribute("aria-label", T(k)); };
-  set("calBtn", "cal"); set("calPrev", "cal_prev"); set("calNext", "cal_next");
+  set("calBtn", "cal"); set("calPrev", "cal_prev"); set("calNext", "cal_next"); set("bTgt", "tgt_tip"); set("chgBtn", "chg_tip"); document.getElementById("chgTxt").textContent = T("chg");
   if (viewDate) statusState = ["st_archive", fmtDay(viewDate)];
   { const o = document.getElementById("online"); o.title = T("vs_tip"); o.setAttribute("aria-label", T("vs_tip")); }
   updateArcUi(); renderCal();
@@ -1843,6 +1879,150 @@ $("statsPanel").addEventListener("click", e => e.stopPropagation());
 if (STATS_API) {
   document.addEventListener("visibilitychange", () => { if (!document.hidden) vsPing(); });
   vsPing(); setInterval(vsPing, 30000);
+}
+
+/* ---------- ЦІЛЬ (приціл) ----------
+   Кнопка в панелі інструментів → торкнись карти → з'являється ціль, а у вікні одразу можна скопіювати посилання, що відкриває саме її.
+   Цілі живуть лише в пам'яті сторінки: після закриття сайту зникають (нічого не зберігається ні в браузері, ні на сервері).
+   Посилання вигляду ...?t=широта,довгота,масштаб відкриває карту на цілі й ставить її знову (теж тимчасово). */
+const TARGET_PNG = "data:image/png;base64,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";
+const tgtLayer = L.featureGroup().addTo(map);       // featureGroup, бо тільки вона повідомляє про додавання/видалення шарів
+var tgtOn = false;                                            // режим постановки: кожне торкання карти переносить єдину ціль
+const tgtHas = () => tgtLayer.getLayers().length > 0;
+function tgtUi() { $("bTgt").classList.toggle("on", tgtOn || tgtHas()); document.body.classList.toggle("tgt-mode", tgtOn); }
+function setTgt(on) {
+  if (on && penOn) setPen(false);
+  if (on && mode) setMode(mode);
+  tgtOn = on; tgtUi();
+  if (on) { map.closePopup(); closePanels(); toastTxt(T("tgt_hint")); }
+}
+function tgtLinkFor(ll) {
+  const p = new URLSearchParams(location.search);
+  p.set("t", ll.lat.toFixed(6) + "," + ll.lng.toFixed(6) + "," + Math.round(Math.max(map.getZoom(), 12)));
+  return location.href.split(/[?#]/)[0] + "?" + p.toString().replace(/%2C/gi, ",");
+}
+async function copyText(s) {
+  try { await navigator.clipboard.writeText(s); return true; } catch (e) { /* пробуємо запасний спосіб */ }
+  try {
+    const ta = document.createElement("textarea"); ta.value = s; ta.style.cssText = "position:fixed;left:-999px;top:0;opacity:0";
+    document.body.appendChild(ta); ta.select(); const ok = document.execCommand("copy"); ta.remove(); return ok;
+  } catch (e) { return false; }
+}
+function placeTarget(ll, open) {
+  tgtLayer.clearLayers();                                     // ціль може бути лише одна: попередня зникає
+  const m = L.marker(ll, { icon: L.icon({ iconUrl: TARGET_PNG, iconSize: [60, 60], iconAnchor: [30, 30], popupAnchor: [0, -26], className: "tgt-icon" }), draggable: true, keyboard: false, zIndexOffset: 1000 }).addTo(tgtLayer);
+  const box = document.createElement("div"); box.className = "tgt-pop";
+  const h = document.createElement("b"); h.textContent = T("tgt");
+  const c = document.createElement("div"); c.className = "c";
+  const showLL = () => { const p = m.getLatLng(); c.textContent = p.lat.toFixed(5) + ", " + p.lng.toFixed(5); };
+  const b1 = document.createElement("button"); b1.type = "button"; b1.textContent = T("tgt_copy");
+  b1.onclick = async () => {
+    const url = tgtLinkFor(m.getLatLng());
+    if (await copyText(url)) toastTxt(T("tgt_copied")); else window.prompt(T("tgt_link"), url);
+  };
+  const b2 = document.createElement("button"); b2.type = "button"; b2.className = "del"; b2.textContent = T("tgt_del");
+  b2.onclick = () => tgtLayer.removeLayer(m);
+  box.append(h, c, b1, b2); showLL();
+  m.on("drag", showLL);
+  m.bindPopup(box, { minWidth: 200 });
+  if (open) m.openPopup();
+  return m;
+}
+$("bTgt").onclick = () => {
+  if (tgtOn || tgtHas()) { setTgt(false); tgtLayer.clearLayers(); map.closePopup(); }   // ще раз на кнопку: вимкнути режим і прибрати ціль
+  else setTgt(true);
+};
+map.on("click", e => { if (tgtOn) placeTarget(e.latlng, true); });                      // режим лишається ввімкненим: інша точка переносить ціль
+tgtLayer.on("layeradd layerremove", tgtUi);
+
+/* ---------- ЗМІНИ ЗА ДЕНЬ ----------
+   Порівнює окуповану територію на обраний день із останнім збереженим попереднім днем з календаря.
+   Нова окупована ділянка — червоне штрихування, звільнена — зелене (як на DeepState). */
+var chgOn = false, chgTimer, chgSeq = 0;
+let chgCache = { k: "", zone: null };
+map.createPane("chg"); map.getPane("chg").style.zIndex = 415; map.getPane("chg").style.pointerEvents = "none";
+const chgRenderer = L.svg({ pane: "chg", padding: 0.3 });
+const chgLayer = L.layerGroup().addTo(map);
+function chgDefs() {
+  const svg = chgRenderer._container; if (!svg || svg.querySelector("#awmHatchRed")) return;
+  const NS = "http://www.w3.org/2000/svg", d = document.createElementNS(NS, "defs");
+  [["awmHatchRed", "#e03131"], ["awmHatchGreen", "#2f9e44"], ["awmHatchGray", "#8f8f8f"]].forEach(([id, col]) => {
+    const p = document.createElementNS(NS, "pattern");
+    p.setAttribute("id", id); p.setAttribute("width", "14"); p.setAttribute("height", "14"); p.setAttribute("patternUnits", "userSpaceOnUse"); p.setAttribute("patternTransform", "rotate(45)");
+    const r = document.createElementNS(NS, "rect"); r.setAttribute("width", "7"); r.setAttribute("height", "14"); r.setAttribute("fill", col); r.setAttribute("fill-opacity", ".8");
+    p.appendChild(r); d.appendChild(p);
+  });
+  svg.insertBefore(d, svg.firstChild);
+}
+map.addLayer(chgRenderer); chgDefs();
+const GRAY_COLORS = ["#bdbdbd"];                              // сіра зона основного шару
+var curGroups;                                                // групи, які зараз намальовані (запам'ятовує render)
+function chgZone(groups) {                                   // окуповані, звільнені та сірі полігони основного шару (як у шарі районів)
+  const occ = [], lib = [], gray = [];
+  (groups || []).forEach(gr => {
+    if (!/основний шар/i.test(gr.name)) return;
+    gr.items.forEach(p => {
+      const col = p.st && p.st.poly && p.st.poly.c && p.st.poly.c.color; if (!col) return;
+      const lc = col.toLowerCase(), k = OCC_COLORS.includes(lc) ? occ : LIB_COLORS.includes(lc) ? lib : GRAY_COLORS.includes(lc) ? gray : null; if (!k) return;
+      p.geoms.forEach(g => { if (g.t === "pg" && g.c && g.c.length) k.push(g.c); });
+    });
+  });
+  return { occ, lib, gray };
+}
+const chgRnd = x => Math.round(x * 1e6) / 1e6;
+const chgPoly = rings => {                                   // [[lat,lon]…] → замкнені кільця [lon,lat] для polygon-clipping
+  const out = rings.map(r => { const a = r.map(([la, lo]) => [chgRnd(lo), chgRnd(la)]); const f = a[0], l = a[a.length - 1]; if (f && l && (f[0] !== l[0] || f[1] !== l[1])) a.push([f[0], f[1]]); return a; });
+  return out[0] && out[0].length >= 4 ? out.filter(r => r.length >= 4) : null;
+};
+function chgShape(zone) {                                    // окупована територія = об'єднання окупованих − звільнені
+  const occ = zone.occ.map(chgPoly).filter(Boolean), lib = zone.lib.map(chgPoly).filter(Boolean);
+  if (!occ.length) return [];
+  const u = polygonClipping.union(...occ);
+  return lib.length ? polygonClipping.difference(u, ...lib) : u;
+}
+const chgUnion = polys => { const a = polys.map(chgPoly).filter(Boolean); return a.length ? polygonClipping.union(...a) : []; };
+const chgKm2 = mp => mp.reduce((s, poly) => s + poly.reduce((t, r, i) => { const a = ringArea(r.slice(0, -1).map(([lo, la]) => L.latLng(la, lo))); return t + (i ? -a : a); }, 0), 0) / 1e6;
+function chgDraw(gain, lose, gray) {
+  chgLayer.clearLayers(); chgDefs();
+  const add = (mp, cls) => mp.forEach(poly => L.polygon(poly.map(r => r.map(([lo, la]) => [la, lo])), { renderer: chgRenderer, className: cls, interactive: false, weight: 1.4, fillOpacity: 1 }).addTo(chgLayer));
+  add(lose, "chg-lib"); add(gray, "chg-gray"); add(gain, "chg-new");
+}
+function chgSet(on) { chgOn = on; document.getElementById("chgBtn").classList.toggle("on", on); if (!on) { chgSeq++; chgLayer.clearLayers(); } }
+async function chgRun() {
+  const seq = ++chgSeq, btn = document.getElementById("chgBtn");
+  if (typeof polygonClipping === "undefined") { toastTxt(T("chg_fail")); chgSet(false); return; }
+  const cur = viewDate || TODAY(), prev = [...arcDays].sort().filter(k => k < cur).pop();
+  if (!prev) { chgLayer.clearLayers(); toastTxt(T("chg_none")); chgSet(false); return; }
+  btn.classList.add("busy");
+  try {
+    if (chgCache.k !== prev) chgCache = { k: prev, zone: chgZone(parseKml(await arcText(prev))) };
+    await new Promise(r => setTimeout(r, 30));              // даємо інтерфейсу перемалюватись перед важким обчисленням
+    if (seq !== chgSeq || !chgOn) return;
+    const nowZ = chgZone(curGroups), prevZ = chgCache.zone;
+    const A = chgShape(nowZ), Bz = chgShape(prevZ);
+    const gain = A.length && Bz.length ? polygonClipping.difference(A, Bz) : A;          // нова окупована територія
+    const lose = A.length && Bz.length ? polygonClipping.difference(Bz, A) : Bz;         // звільнена
+    const Ag = chgUnion(nowZ.gray), Bg = chgUnion(prevZ.gray);
+    let gray = Ag.length && Bg.length ? polygonClipping.difference(Ag, Bg) : Ag;         // збільшення сірої зони
+    if (gray.length && gain.length) gray = polygonClipping.difference(gray, gain);       // щоб штрихування не накладались
+    if (seq !== chgSeq || !chgOn) return;
+    chgDraw(gain, lose, gray);
+    toastTxt(T("chg_res", fmtDayShort(prev), chgKm2(gain).toFixed(1), chgKm2(lose).toFixed(1), chgKm2(gray).toFixed(1)));
+  } catch (e) { console.error(e); chgLayer.clearLayers(); toastTxt(T("chg_fail")); }
+  finally { btn.classList.remove("busy"); }
+}
+function chgSchedule() { if (!chgOn) return; clearTimeout(chgTimer); chgTimer = setTimeout(chgRun, 500); }   // карта чи день змінились
+$("chgBtn").onclick = () => { chgSet(!chgOn); if (chgOn) chgRun(); };
+
+/* Відкриття за посиланням ?t=широта,довгота[,масштаб] */
+{
+  const q = new URLSearchParams(location.search).get("t");
+  const m = q && /^\s*(-?\d+(?:\.\d+)?)\s*,\s*(-?\d+(?:\.\d+)?)(?:\s*,\s*(\d+(?:\.\d+)?))?\s*$/.exec(q);
+  if (m && Math.abs(+m[1]) <= 90 && Math.abs(+m[2]) <= 180) {
+    map.setView([+m[1], +m[2]], m[3] ? Math.min(18, Math.max(3, +m[3])) : 15, { animate: false });
+    placeTarget(L.latLng(+m[1], +m[2]), true);
+    try { const u = new URL(location.href); u.searchParams.delete("t"); history.replaceState(null, "", u.pathname + (u.searchParams.toString() ? "?" + u.searchParams.toString() : "") + u.hash); } catch (e) { /* не страшно */ }   // перезавантаження вже не повертає ціль
+  }
 }
 
 /* ---------- перемикач мови ---------- */
