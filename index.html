@@ -331,15 +331,6 @@
   body.full #mainMenu, body.full #menuBtn { display: none !important; }
   #mainMenu h4 { margin: 4px 6px 8px; font-size: 16px; }
   #mainMenu .mhead { display: block; width: 100%; height: 150px; object-fit: cover; object-position: center; border-radius: 10px; margin-bottom: 8px; }
-  #mainMenu .installShade { position: fixed; inset: 0; z-index: 5; display: grid; place-items: center; padding: 20px; background: rgba(0,0,0,.58); }
-  #mainMenu .installCard { width: min(430px, 100%); border-radius: 24px; padding: 24px; background: #292a35; color: #f5f5f7; box-shadow: 0 12px 40px rgba(0,0,0,.35); }
-  #mainMenu .installCard h2 { margin: 0 0 26px; font-size: 21px; font-weight: 500; }
-  #mainMenu .installApp { display: flex; align-items: center; gap: 14px; margin-bottom: 30px; }
-  #mainMenu .installApp img { width: 48px; height: 48px; object-fit: cover; border-radius: 12px; }
-  #mainMenu .installApp b { display: block; font-size: 17px; font-weight: 500; }
-  #mainMenu .installApp small { display: block; margin-top: 3px; color: #b8b9c2; font-size: 13px; }
-  #mainMenu .installActions { display: flex; justify-content: flex-end; gap: 22px; }
-  #mainMenu .installActions button { border: 0; background: transparent; color: #b8d3ff; font: inherit; font-size: 15px; cursor: pointer; padding: 6px 0; }
   #mainMenu .mi { display: flex; align-items: center; gap: 12px; width: 100%; border: 0; background: #fff; padding: 13px 8px; font: inherit; font-size: 16px; color: var(--ink); cursor: pointer; text-align: left; border-radius: 10px; touch-action: manipulation; }
   #mainMenu .mi + .mi { border-top: 1px solid #eee; border-radius: 0; }
   #mainMenu .mi:hover { background: #f1f1f1; }
@@ -2133,7 +2124,7 @@ const MENU_IMG = "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAcFBQY
 const TG_URL = "https://t.me/AWM_UA_MAP";
 const UNLOCK_CODE = "1928";
 const MN = {
-  uk: { menu: "Меню", open_map: "Відкрити карту", download: "Завантажити карту", download_s: "Встановити як застосунок", installed: "Карту встановлено", installed_s: "Відкрита як застосунок", install_prompt: "Установити додаток", install_cancel: "Скасувати", install_action: "Установити", app_name: "AWM: мапа війни в Україні", tg: "Відкрити Telegram", tg_s: "Канал AWM_UA_MAP",
+  uk: { menu: "Меню", open_map: "Відкрити карту", download: "Завантажити карту", download_s: "Встановити як застосунок", installed: "Карту встановлено", installed_s: "Відкрита як застосунок", tg: "Відкрити Telegram", tg_s: "Канал AWM_UA_MAP",
         legend: "Умовні позначення", notif: "Сповіщення", notif_off_s: "Доступні після завантаження карти", notif_on_s: "Увімкнені", notif_no_s: "Вимкнені", counter: "Лічильник завантажень", locked: "Потрібен код", back: "Назад",
         lg_occ: "Окупована територія (основний шар)", lg_lib: "Звільнена ділянка", lg_gray: "Сіра зона", lg_new: "Нове просування (кнопка змін): нова окупована територія", lg_lib2: "Звільнено порівняно з попереднім днем", lg_gray2: "Збільшення сірої зони",
         lg_line: "Лінія — виміряти відстань", lg_area: "Площа — виміряти площу", lg_pen: "Олівець — малювати на карті", lg_tgt: "Ціль — позначити точку", lg_sec1: "Зони на карті", lg_sec2: "Порівняння з минулим днем", lg_sec3: "Інструменти", lg_note: "Позначки з Google-карти відображаються так, як їх налаштовано в самій карті.",
@@ -2142,7 +2133,7 @@ const MN = {
         n_on: "Увімкнути сповіщення", n_off: "Вимкнути сповіщення", n_check: "Перевірити просування зараз", n_how: "Коли карта оновлюється й виявлено просування порівняно з попереднім днем, приходить сповіщення: на скільки км² і де саме. Перевірка йде, поки застосунок відкрито або працює у фоні.",
         n_hist: "Останні просування", n_none_h: "Поки що просувань не зафіксовано.", n_found: "Просування", n_nogain: "Просування не виявлено", n_noprev: "Немає попереднього дня для порівняння", n_body: "Нова окупована територія", n_enabled: "Сповіщення увімкнено", n_enabled_b: "Тут з’являтимуться повідомлення про просування.", km: "км²", near: "біля",
         c_title: "Лічильник завантажень", c_ask: "Введіть код, щоб побачити кількість завантажень.", c_code: "Код", c_open: "Відкрити", c_wrong: "Невірний код", c_total: "завантажили карту", c_local: "Лічильник рахує лише цей пристрій: щоб рахувати всіх, підключіть сервер (AWM_API).", c_err: "Не вдалося отримати кількість із сервера" },
-  en: { menu: "Menu", open_map: "Open map", download: "Download map", download_s: "Install as an app", installed: "Map installed", installed_s: "Opened as an app", install_prompt: "Install app", install_cancel: "Cancel", install_action: "Install", app_name: "AWM: Ukraine war map", tg: "Open Telegram", tg_s: "Channel AWM_UA_MAP",
+  en: { menu: "Menu", open_map: "Open map", download: "Download map", download_s: "Install as an app", installed: "Map installed", installed_s: "Opened as an app", tg: "Open Telegram", tg_s: "Channel AWM_UA_MAP",
         legend: "Map legend", notif: "Notifications", notif_off_s: "Available after installing the map", notif_on_s: "On", notif_no_s: "Off", counter: "Download counter", locked: "Code required", back: "Back",
         lg_occ: "Occupied territory (main layer)", lg_lib: "Liberated area", lg_gray: "Gray zone", lg_new: "New advance (changes button): newly occupied territory", lg_lib2: "Liberated since the previous day", lg_gray2: "Gray zone growth",
         lg_line: "Line — measure distance", lg_area: "Area — measure area", lg_pen: "Pencil — draw on the map", lg_tgt: "Target — mark a point", lg_sec1: "Zones on the map", lg_sec2: "Comparison with the previous day", lg_sec3: "Tools", lg_note: "Google map markers are shown as set up in the map itself.",
@@ -2151,7 +2142,7 @@ const MN = {
         n_on: "Turn on notifications", n_off: "Turn off notifications", n_check: "Check for advances now", n_how: "When the map updates and an advance versus the previous day is found, you get a notification: how many km² and where. Checks run while the app is open or in the background.",
         n_hist: "Recent advances", n_none_h: "No advances recorded yet.", n_found: "Advance", n_nogain: "No advance detected", n_noprev: "No previous day to compare with", n_body: "Newly occupied territory", n_enabled: "Notifications on", n_enabled_b: "Advance alerts will appear here.", km: "km²", near: "near",
         c_title: "Download counter", c_ask: "Enter the code to see the number of downloads.", c_code: "Code", c_open: "Open", c_wrong: "Wrong code", c_total: "downloaded the map", c_local: "The counter only counts this device: connect a server (AWM_API) to count everyone.", c_err: "Could not get the count from the server" },
-  ru: { menu: "Меню", open_map: "Открыть карту", download: "Скачать карту", download_s: "Установить как приложение", installed: "Карта установлена", installed_s: "Открыта как приложение", install_prompt: "Установить приложение", install_cancel: "Отмена", install_action: "Установить", app_name: "AWM: карта войны в Украине", tg: "Открыть Telegram", tg_s: "Канал AWM_UA_MAP",
+  ru: { menu: "Меню", open_map: "Открыть карту", download: "Скачать карту", download_s: "Установить как приложение", installed: "Карта установлена", installed_s: "Открыта как приложение", tg: "Открыть Telegram", tg_s: "Канал AWM_UA_MAP",
         legend: "Условные обозначения", notif: "Уведомления", notif_off_s: "Доступны после установки карты", notif_on_s: "Включены", notif_no_s: "Выключены", counter: "Счётчик скачиваний", locked: "Нужен код", back: "Назад",
         lg_occ: "Оккупированная территория (основной слой)", lg_lib: "Освобождённый участок", lg_gray: "Серая зона", lg_new: "Новое продвижение (кнопка изменений): новая оккупированная территория", lg_lib2: "Освобождено по сравнению с предыдущим днём", lg_gray2: "Рост серой зоны",
         lg_line: "Линия — измерить расстояние", lg_area: "Площадь — измерить площадь", lg_pen: "Карандаш — рисовать на карте", lg_tgt: "Цель — отметить точку", lg_sec1: "Зоны на карте", lg_sec2: "Сравнение с прошлым днём", lg_sec3: "Инструменты", lg_note: "Метки из Google-карты отображаются так, как настроено в самой карте.",
@@ -2301,8 +2292,6 @@ function mnRender() {
     h = backBtn() + "<h4>" + esc(mt("legend")) + "</h4>" +
       legendBody();
   } else if (mnView === "install") {
-    h = '<div class="installShade"><section class="installCard" role="dialog" aria-modal="true" aria-labelledby="installPromptTitle"><h2 id="installPromptTitle">' + esc(mt("install_prompt")) + '</h2><div class="installApp"><img src="' + MENU_IMG + '" alt=""><div><b>' + esc(mt("app_name")) + '</b><small>' + esc(location.host) + '</small></div></div><div class="installActions"><button type="button" data-a="install-cancel">' + esc(mt("install_cancel")) + '</button><button type="button" data-a="install-confirm">' + esc(mt("install_action")) + '</button></div></section></div>';
-  } else if (mnView === "installHelp") {
     const steps = isIOS() ? mt("ins_ios") : mt("ins_and");
     h = backBtn() + "<h4>" + esc(mt("ins_title")) + "</h4><ol>" + steps.map(s => "<li>" + esc(s) + "</li>").join("") + "</ol>" +
       (/^https?:$/.test(location.protocol) ? "" : '<div class="msg">' + esc(mt("ins_http")) + "</div>");
@@ -2374,9 +2363,7 @@ $("mainMenu").addEventListener("click", e => {
   const b = e.target.closest("[data-a]"); if (!b) return;
   const a = b.dataset.a;
   if (a === "map") mnClose();
-  else if (a === "dl") { if (!mnInstalled()) { mnView = "install"; mnRender(); } }
-  else if (a === "install-cancel") { mnView = "main"; mnRender(); }
-  else if (a === "install-confirm") { if (deferredInstall) doInstall(); else { mnView = "installHelp"; mnRender(); } }
+  else if (a === "dl") { if (!mnInstalled()) doInstall(); }
   else if (a === "tg") window.open(TG_URL, "_blank", "noopener");
   else if (a === "legend" || a === "notif" || a === "counter") { if (a === "notif" && !mnInstalled()) { mnMsg = ""; } mnView = a; mnMsg = ""; mnRender(); }
   else if (a === "back") { mnView = "main"; mnMsg = ""; mnRender(); }
