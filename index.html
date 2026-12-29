@@ -2378,19 +2378,11 @@ $("langBtn").addEventListener("click", mnClose);
 ["layBtn", "calBtn", "bPen", "bLine", "bArea", "online"].forEach(id => { const el = $(id); if (el) el.addEventListener("click", mnClose); });
 mnBadge(); awmSchedule();
 mnOpen();   // при запуску меню відкривається першим
-/* автоматичне встановлення: браузер дозволяє показати запит лише після першого дотику, тому чекаємо його */
-let autoTried = false;
-function autoInstall() {
-  if (autoTried || mnInstalled() || !deferredInstall) return;
-  autoTried = true; doInstall();
-}
-document.addEventListener("click", autoInstall, true);
 function autoNotif() {        // встановлений застосунок при першому дотику сам просить дозвіл на сповіщення
   if (!isStandalone() || !notifSupported() || Notification.permission !== "default" || lsGet("awm_notif_asked", "0") === "1") return;
   lsSet("awm_notif_asked", "1"); notifEnable();
 }
 document.addEventListener("click", autoNotif, true);
-window.addEventListener("beforeinstallprompt", () => { autoTried = false; });
 if (isIOS() && !mnInstalled() && lsGet("awm_ios_hint", "0") !== "1") { lsSet("awm_ios_hint", "1"); mnView = "install"; mnRender(); }
 /* ===================== кінець головного меню ===================== */
 
